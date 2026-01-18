@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Message</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;600&display=swap&subset=thai" rel="stylesheet">
+    <link rel="shortcut icon" href="/602 111/pic/425449412_122104282742198898_6788092522416295605_n.jpg">
+
+    <style>
+        /* ================= Reset & Global ================= */
+        * {
+            box-sizing: border-box;
+            font-family: 'Mali', cursive, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            /* พื้นหลังไล่สีพาสเทลเคลื่อนไหวได้เล็กน้อย */
+            background: linear-gradient(120deg, #ffe6f0, #e0c3fc, #ffe6f0);
+            background-size: 200% 200%;
+            animation: gradientBG 15s ease infinite;
+            color: #5a4a55;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ================= Header (เผื่อในอนาคตใช้อีก) ================= */
+        header {
+            padding: 1.5rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff66b2;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ================= Main Section ================= */
+        .bohbah-section {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* กล่องข้อความแบบ Glassmorphism */
+        .bohbah-box {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 30px;
+            padding: 40px 30px;
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255, 102, 178, 0.15);
+            animation: floatBox 6s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ตกแต่งขอบด้านบนของกล่อง */
+        .bohbah-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #ff99cc, #d7b3ff);
+        }
+
+        @keyframes floatBox {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .bohbah-box h2 {
+            font-size: 1.8rem;
+            color: #ff66b2;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8);
+            line-height: 1.4;
+        }
+
+        .bohbah-box p {
+            font-size: 1.15rem;
+            color: #6b5b66;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        /* ================= Spotify Iframe ================= */
+        iframe {
+            border-radius: 16px;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        iframe:hover {
+            transform: scale(1.02);
+        }
+
+        /* ================= Quote ================= */
+        .quote-text {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            color: #ff66b2;
+            font-weight: 600;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* ================= Footer Link ================= */
+        .bohbah-footer {
+            margin-top: 35px;
+            font-size: 1rem;
+            color: #888;
+        }
+
+        .custom-link {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            background: linear-gradient(45deg, #ff99cc, #ff66b2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-left: 5px;
+            box-shadow: 0 4px 15px rgba(255, 102, 178, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            top: 0;
+        }
+
+        .custom-link:hover {
+            background: linear-gradient(45deg, #ff66b2, #ff3385);
+            box-shadow: 0 6px 20px rgba(255, 102, 178, 0.5);
+            top: -2px;
+            transform: scale(1.05);
+        }
+
+        /* ================= Floating Hearts ================= */
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp 5s ease-in-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* ================= Grid & Friend Buttons (เก็บไว้เผื่อใช้) ================= */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+            padding: 1.5rem;
+        }
+        
+        .friend-btn {
+            border: none;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(255, 182, 217, 0.3);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .friend-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 150, 200, 0.5);
+        }
+
+        /* ================= Modal (เก็บไว้เผื่อใช้) ================= */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 30px;
+            max-width: 90%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* ================= Scroll Top Btn ================= */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #ff99cc, #d7b3ff);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 150, 200, 0.4);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scroll-top-btn:hover {
+            transform: scale(1.15) rotate(-10deg);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            .bohbah-box {
+                padding: 30px 20px;
+            }
+            .bohbah-footer {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .custom-link {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="heart-container" class="heart-container"></div>
+
+    <div class="bohbah-section">
+        <div class="bohbah-box">
+            <h2>✨ ข้อความสุดท้ายถึงพี่ๆ น้องๆ <br>สายการเรียนวิทยาศาสตร์พลังสิบ รุ่น 1 💗</h2>
+            <p>
+                ยินดีกับทุกคนที่สำเร็จการศึกษาในปีนี้ด้วยนะครับ ขอให้โชคดีกับสายการเรียนหรือทางที่จะเลือกเดินต่อไปนะครับ 
+                ผมเป็น <strong>รุ่นที่ 2</strong> ที่อาจจะไม่ค่อยได้คุยกับพี่ๆ น้องๆ เท่าไหร่ แต่ก็ยินดีกับทุกคนมากๆ ครับ 
+                <br><br>
+                ถ้าวันไหนที่รู้สึกแย่ ก็ขอให้เว็บนี้ได้ดูแลและเยียวยาทุกคนนะครับ 💗
+            </p>
+            
+            <iframe style="border-radius:12px" 
+                src="https://open.spotify.com/embed/playlist/2RNGC1a9JVP5SVDawBaga2?utm_source=generator" 
+                width="100%" height="152" frameBorder="0" 
+                allowfullscreen="" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                loading="lazy">
+            </iframe>
+            <div class="quote-text">
+                “ทุกการจากลา... ไม่ใช่จุดจบ <br>แต่คือการเริ่มต้นบทใหม่ของเราเสมอ”
+            </div>
+
+            <div class="bohbah-footer">
+                By
+                <a href="https://nameyaimak.github.io/" target="_blank" class="custom-link">
+                    nwp 
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2 id="friendName"></h2>
+            <p id="message"></p>
+            <button class="custom-link" style="border:none; margin-top:15px; cursor:pointer;" onclick="closeModal()">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <button class="scroll-top-btn" onclick="scrollToTop()">↑</button>
+
+    <script>
+        /* ================= Floating Hearts Logic ================= */
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.textContent = ["💖", "💗", "✨", "🌸", "🎀"][Math.floor(Math.random() * 5)]; // สุ่ม icon
+            
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            
+            // สุ่มระยะเวลา Animation ให้ดูเป็นธรรมชาติ
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s"; 
+            
+            document.getElementById("heart-container").appendChild(heart);
+            
+            // ลบ Element เมื่อ Animation จบ
+            setTimeout(() => heart.remove(), 5000);
+        }
+        
+        // สร้างหัวใจทุกๆ 0.5 วินาที
+        setInterval(createHeart, 500);
+
+        /* ================= Modal & Interaction Logic ================= */
+        function showModal(name, messageHTML) {
+            document.getElementById("friendName").textContent = name;
+            document.getElementById("message").innerHTML = messageHTML;
+            document.getElementById("modal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("modal").style.display = "none";
+            document.getElementById("message").innerHTML = "";
+        }
+
+        // ปิด Modal เมื่อคลิกพื้นที่ว่างข้างนอก
+        window.onclick = function (e) {
+            if (e.target.id === "modal") {
+                closeModal();
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+            });
+        }
+
+        function filterFriends() {
+            const input = document.getElementById("searchInput");
+            if(!input) return; // ป้องกัน error ถ้าไม่มี input
+            const filter = input.value.toLowerCase();
+            const friendButtons = document.querySelectorAll(".friend-btn");
+
+            friendButtons.forEach((btn) => {
+                const name = btn.innerText.toLowerCase();
+                if (name.includes(filter)) {
+                    btn.style.display = "flex"; 
+                } else {
+                    btn.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
